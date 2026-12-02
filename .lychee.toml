@@ -9,4 +9,4 @@ retry_wait_time = 30
 
 accept = ["100..=103", "200..=299", "503"]
 
-exclude = ["^https://hub\.docker\.com/r/thegeeklab/.*"]
+exclude = ['^https://hub\.docker\.com/r/thegeeklab/.*']
