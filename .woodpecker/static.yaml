@@ -64,8 +64,8 @@ steps:
     image: docker.io/lycheeverse/lychee:0.24
     depends_on: [build]
     commands:
-      - lychee --no-progress --format detailed README.md
-      - lychee --no-progress --format detailed --root-dir "$(pwd)/docs/content" "docs/content/**/*.html"
+      - lychee -c .lychee.toml README.md
+      - lychee -c .lychee.toml --root-dir "$(pwd)/docs/content" "docs/content/**/*.html"
     environment:
       GITHUB_TOKEN:
         from_secret: github_token_ro
