@@ -86,7 +86,6 @@ exclude = [
   "__pycache__",
   "build",
   "dist",
-  "test",
   "*.pyc",
   "*.egg-info",
   ".cache",
@@ -131,7 +130,7 @@ select = [
 ]
 
 [tool.ruff.lint.per-file-ignores]
-"test_*.py" = ["S"]
+"ansibledoctor/test/**/*.py" = ["S101", "S108"]
 
 [tool.ruff.format]
 quote-style = "double"
