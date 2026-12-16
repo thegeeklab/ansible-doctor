@@ -1,4 +1,4 @@
-"""Provide version information."""
+"""Default package."""
 
 import sys
 from importlib.metadata import PackageNotFoundError, version

@@ -1,13 +1,11 @@
 #!/usr/bin/env python3
 """Doctor exception module."""
 
-from typing import Any
-
 
 class DoctorError(Exception):
     """Define generic exception."""
 
-    def __init__(self, msg: Any, original_exception: Any = ""):
+    def __init__(self, msg: str, original_exception: str | None = "") -> None:
         super().__init__(f"{msg}\n{original_exception}")
         self.original_exception = original_exception
 
