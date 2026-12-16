@@ -156,7 +156,7 @@ def test_annotation_json_value(tmp_path: Any) -> None:
     defaults_dir = tmp_path / "defaults"
     defaults_dir.mkdir()
     (defaults_dir / "main.yaml").write_text(
-        '# @var json_var: value: $ [1, 2, 3]\njson_var: some_value\n'
+        "# @var json_var: value: $ [1, 2, 3]\njson_var: some_value\n"
     )
     os.chdir(tmp_path)
     SingleConfig()

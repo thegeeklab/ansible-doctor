@@ -274,7 +274,7 @@ def test_parser_resolves_variable_references(tmp_path: Any) -> None:
         {
             "defaults/main.yaml": (
                 "# @var inherit_var:description: Inherits from vars\n"
-                "inherit_var: \"{{ __internal_var }}\"\n"
+                'inherit_var: "{{ __internal_var }}"\n'
             ),
             "vars/main.yaml": "__internal_var: resolved_value\n",
             "tasks/main.yaml": "- name: dummy\n  debug:\n    msg: hello\n",
@@ -293,7 +293,7 @@ def test_parser_unresolvable_reference_keeps_original(tmp_path: Any) -> None:
         tmp_path,
         {
             "defaults/main.yaml": (
-                "unresolved_ref: \"{{ nonexistent_var }}\"\n"
+                'unresolved_ref: "{{ nonexistent_var }}"\n'
             ),
             "tasks/main.yaml": "- name: dummy\n  debug:\n    msg: hello\n",
         },

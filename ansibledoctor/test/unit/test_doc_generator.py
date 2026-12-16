@@ -1,7 +1,6 @@
 """Test Generator jinja filters, safe loader, and document rendering."""
 
 import os
-from collections import defaultdict
 from typing import Any
 from unittest.mock import MagicMock
 
@@ -176,7 +175,9 @@ def test_write_doc_renders_template(tmp_path: Any) -> None:
     tmpl_base.mkdir()
     tmpl_dir = tmpl_base / "readme"
     tmpl_dir.mkdir()
-    (tmpl_dir / "README.md.j2").write_text("# {{ meta.name.value }}\n\nRole: {{ role.meta.name.value }}")
+    (tmpl_dir / "README.md.j2").write_text(
+        "# {{ meta.name.value }}\n\nRole: {{ role.meta.name.value }}"
+    )
 
     out_dir = tmp_path / "output"
     out_dir.mkdir()
@@ -351,13 +352,18 @@ def test_write_doc_custom_template_override(tmp_path: Any) -> None:
     ansible_doctor_dir = role_dir / ".ansibledoctor"
     ansible_doctor_dir.mkdir()
     override_template = ansible_doctor_dir / "_requirements.j2"
-    override_template.write_text("## Custom Requirements Override\n\nMin version: {{ meta.min_ansible_version.value | default('none') }}")
+    override_template.write_text(
+        "## Custom Requirements Override\n\n"
+        "Min version: {{ meta.min_ansible_version.value | default('none') }}"
+    )
 
     tmpl_base = tmp_path / "templates"
     tmpl_base.mkdir()
     tmpl_dir = tmpl_base / "readme"
     tmpl_dir.mkdir()
-    (tmpl_dir / "README.md.j2").write_text("# {{ meta.name.value }}\n\n{% include '_requirements.j2' ignore missing %}")
+    (tmpl_dir / "README.md.j2").write_text(
+        "# {{ meta.name.value }}\n\n{% include '_requirements.j2' ignore missing %}"
+    )
 
     meta_dir = role_dir / "meta"
     meta_dir.mkdir()
@@ -401,7 +407,9 @@ def test_write_doc_jinja_include_from_ansibledoctor_dir(tmp_path: Any) -> None:
     tmpl_base.mkdir()
     tmpl_dir = tmpl_base / "readme"
     tmpl_dir.mkdir()
-    (tmpl_dir / "README.md.j2").write_text("# Main\n\n{% include 'CUSTOM_SECTION.md' ignore missing %}")
+    (tmpl_dir / "README.md.j2").write_text(
+        "# Main\n\n{% include 'CUSTOM_SECTION.md' ignore missing %}"
+    )
 
     out_dir = tmp_path / "output"
     out_dir.mkdir()

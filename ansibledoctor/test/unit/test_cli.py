@@ -1,5 +1,6 @@
 """Test CLI class."""
 
+import os
 import sys
 from typing import Any
 
@@ -35,9 +36,9 @@ def test_valid_directory_invalid() -> None:
     ids=["no-role-detection", "dry-run", "recursive", "force-overwrite"],
 )
 def test_parse_args_boolean_flags(
-    tmp_path: Any, mocker: MockerFixture, flag: str, expected_key: str, expected_value: bool
+    tmp_path: Any, flag: str, expected_key: str, expected_value: bool
 ) -> None:
-    mocker.patch("os.getcwd", return_value=str(tmp_path))
+    os.chdir(tmp_path)
     sys.argv = ["ansible-doctor", flag, str(tmp_path)]
     doctor = AnsibleDoctor.__new__(AnsibleDoctor)
     doctor.config = SingleConfig()
@@ -46,8 +47,8 @@ def test_parse_args_boolean_flags(
     assert args.get(expected_key) is expected_value
 
 
-def test_parse_args_role_detection_default(tmp_path: Any, mocker: MockerFixture) -> None:
-    mocker.patch("os.getcwd", return_value=str(tmp_path))
+def test_parse_args_role_detection_default(tmp_path: Any) -> None:
+    os.chdir(tmp_path)
     sys.argv = ["ansible-doctor", str(tmp_path)]
     doctor = AnsibleDoctor.__new__(AnsibleDoctor)
     doctor.config = SingleConfig()
@@ -56,8 +57,8 @@ def test_parse_args_role_detection_default(tmp_path: Any, mocker: MockerFixture)
     assert args.get("role.autodetect") is True
 
 
-def test_parse_args_config_file(tmp_path: Any, mocker: MockerFixture) -> None:
-    mocker.patch("os.getcwd", return_value=str(tmp_path))
+def test_parse_args_config_file(tmp_path: Any) -> None:
+    os.chdir(tmp_path)
     config_path = tmp_path / "config.yml"
     config_path.write_text("")
     sys.argv = ["ansible-doctor", "-c", str(config_path), str(tmp_path)]
@@ -68,8 +69,8 @@ def test_parse_args_config_file(tmp_path: Any, mocker: MockerFixture) -> None:
     assert args["config_file"] == str(config_path)
 
 
-def test_parse_args_output(tmp_path: Any, mocker: MockerFixture) -> None:
-    mocker.patch("os.getcwd", return_value=str(tmp_path))
+def test_parse_args_output(tmp_path: Any) -> None:
+    os.chdir(tmp_path)
     sys.argv = ["ansible-doctor", "-o", "/tmp/output", str(tmp_path)]
     doctor = AnsibleDoctor.__new__(AnsibleDoctor)
     doctor.config = SingleConfig()
@@ -89,9 +90,9 @@ def test_parse_args_output(tmp_path: Any, mocker: MockerFixture) -> None:
     ids=["verbose-x2", "verbose", "quiet", "mixed"],
 )
 def test_parse_args_log_level(
-    tmp_path: Any, mocker: MockerFixture, flags: list[str], expected: list[int]
+    tmp_path: Any, flags: list[str], expected: list[int]
 ) -> None:
-    mocker.patch("os.getcwd", return_value=str(tmp_path))
+    os.chdir(tmp_path)
     sys.argv = ["ansible-doctor", *flags, str(tmp_path)]
     doctor = AnsibleDoctor.__new__(AnsibleDoctor)
     doctor.config = SingleConfig()

@@ -1,7 +1,6 @@
 """Test YAML helper functions."""
 
 from io import StringIO
-from typing import Any
 
 import pytest
 
@@ -68,7 +67,7 @@ def test_parse_yaml_ansible_invalid_raises() -> None:
 
 
 def test_parse_yaml_ansible_with_jinja() -> None:
-    yaml_content = "- name: task\n  debug:\n    msg: \"{{ my_var }}\"\n"
+    yaml_content = '- name: task\n  debug:\n    msg: "{{ my_var }}"\n'
     result = parse_yaml_ansible(StringIO(yaml_content))
 
     assert isinstance(result, list)
