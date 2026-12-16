@@ -91,7 +91,7 @@ class AnsibleDoctor:
         parser.add_argument(
             "-n",
             "--no-role-detection",
-            dest="role_detection",
+            dest="role.autodetect",
             action="store_false",
             default=self.config.config.role.autodetect,
             help="disable automatic role detection",
@@ -139,6 +139,8 @@ class AnsibleDoctor:
                 else:
                     sys_exit_with_message("No Ansible role detected")
             else:
+                self.config.resolve_role_name()
+                structlog.contextvars.bind_contextvars(role=self.config.config.role_name)
                 self.log.info("Ansible role detection disabled")
 
             doc_parser = Parser()

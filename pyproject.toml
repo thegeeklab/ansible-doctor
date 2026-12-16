@@ -66,7 +66,7 @@ style = "semver"
 vcs = "git"
 
 [tool.pytest.ini_options]
-addopts = "ansibledoctor --cov=ansibledoctor --cov-report=xml:coverage.xml --cov-report=term --no-cov-on-fail"
+addopts = "ansibledoctor --cov=ansibledoctor --cov-report=xml:coverage.xml --cov-report=term-missing --no-cov-on-fail --cov-fail-under=80"
 filterwarnings = [
   "ignore::FutureWarning",
   "ignore::DeprecationWarning",
@@ -129,6 +129,9 @@ select = [
   "ERA",
   "RUF",
 ]
+
+[tool.ruff.lint.per-file-ignores]
+"test_*.py" = ["S"]
 
 [tool.ruff.format]
 quote-style = "double"
