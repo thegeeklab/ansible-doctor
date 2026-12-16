@@ -22,7 +22,9 @@
     "scalarstring",
     "socialmedia",
     "Koetter",
-    "ruamel"
+    "ruamel",
+    "autouse",
+    "capsys"
   ],
   "ignorePaths": [
     ".woodpecker",

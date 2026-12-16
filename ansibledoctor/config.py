@@ -230,10 +230,13 @@ class Config:
         except ValidationError as e:
             raise ansibledoctor.exception.ConfigError("Configuration error", e.message) from e
 
-    def is_role(self) -> bool:
+    def resolve_role_name(self) -> None:
         self.config.role_name = self.config.get(
             "role.name", os.path.basename(self.config.base_dir)
         )
+
+    def is_role(self) -> bool:
+        self.resolve_role_name()
         return os.path.isdir(os.path.join(self.config.base_dir, "tasks"))
 
     def get_annotations_definition(self, automatic: bool = True) -> dict[str, Any]:
