@@ -38,7 +38,7 @@ def parse_yaml_ansible(
         yaml.constructor.ConstructorError,
         yaml.composer.ComposerError,
     ) as e:
-        raise ansibledoctor.exception.YAMLError(e) from e
+        raise ansibledoctor.exception.YAMLError(str(e)) from e
 
     return data
 
@@ -60,7 +60,7 @@ def parse_yaml(yaml_file: TextIOBase | StringIO | str) -> dict[Any, Any]:
         ruamel.yaml.constructor.ConstructorError,
         ruamel.yaml.composer.ComposerError,
     ) as e:
-        raise ansibledoctor.exception.YAMLError(e) from e
+        raise ansibledoctor.exception.YAMLError(str(e)) from e
 
     return data
 

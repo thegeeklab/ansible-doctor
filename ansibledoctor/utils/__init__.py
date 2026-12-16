@@ -92,7 +92,7 @@ def sys_exit_with_message(msg: Any, code: int = 1, **kwargs: Any) -> NoReturn:
 class Singleton(type):
     """Thread-safe meta singleton class."""
 
-    _instances: dict[type, object] = {}
+    _instances: dict[type, Any] = {}
     _lock = threading.Lock()
 
     def __call__(cls, *args: Any, **kwargs: Any) -> Any:
