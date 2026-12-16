@@ -2,15 +2,15 @@
 
 [[package]]
 name = "ansible-core"
-version = "2.22.0"
+version = "2.22.1"
 description = "Radically simple IT automation"
 optional = true
 python-versions = ">=3.13"
 groups = ["main"]
 markers = "extra == \"ansible-core\""
 files = [
-    {file = "ansible_core-2.22.0-py3-none-any.whl", hash = "sha256:8285d4cc81c3e3eb2d954e75531724fe0ae154d228475638123451f034a74657"},
-    {file = "ansible_core-2.22.0.tar.gz", hash = "sha256:bf50b4a0cfa985e30585c7ba301897ea7050d224ca49d2816cab10e33a160e1c"},
+    {file = "ansible_core-2.22.1-py3-none-any.whl", hash = "sha256:12faa3d9d61e4334bc8b38be6bb896196feafd240778c119f31e901329a79b59"},
+    {file = "ansible_core-2.22.1.tar.gz", hash = "sha256:6e6d1a811f23e811b3279ffc18d856a885647402f60d342276885ba9d5e70475"},
 ]
 
 [package.dependencies]
@@ -1363,4 +1363,4 @@ ansible-core = ["ansible-core"]
 [metadata]
 lock-version = "2.1"
 python-versions = ">=3.13,<3.16"
-content-hash = "338fd2346a387935bb55027ed96af3e7c9263a6b289a9b5d6ea3bb6c3213c492"
+content-hash = "c7e7b60917124b5e25fe119841d48664dae65b23aa7956c4929a4cd846c6bac6"
