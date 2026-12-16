@@ -186,11 +186,13 @@ def test_write_doc_renders_template(tmp_path: Any) -> None:
     config = SingleConfig()
     config.args["base_dir"] = str(role_dir)
     config.is_role()
-    config.config.update({
-        "template.src": f"local>{tmpl_base}",
-        "template.name": "readme",
-        "renderer.dest": str(out_dir),
-    })
+    config.config.update(
+        {
+            "template.src": f"local>{tmpl_base}",
+            "template.name": "readme",
+            "renderer.dest": str(out_dir),
+        }
+    )
 
     parser = Parser()
     gen = Generator(parser)
@@ -221,12 +223,14 @@ def test_write_doc_dry_run_does_not_write(tmp_path: Any) -> None:
     config = SingleConfig()
     config.args["base_dir"] = str(role_dir)
     config.is_role()
-    config.config.update({
-        "template.src": f"local>{tmpl_base}",
-        "template.name": "readme",
-        "renderer.dest": str(out_dir),
-        "dry_run": True,
-    })
+    config.config.update(
+        {
+            "template.src": f"local>{tmpl_base}",
+            "template.name": "readme",
+            "renderer.dest": str(out_dir),
+            "dry_run": True,
+        }
+    )
 
     parser = Parser()
     gen = Generator(parser)
@@ -258,12 +262,14 @@ def test_write_doc_with_header_file(tmp_path: Any) -> None:
     config = SingleConfig()
     config.args["base_dir"] = str(role_dir)
     config.is_role()
-    config.config.update({
-        "template.src": f"local>{tmpl_base}",
-        "template.name": "readme",
-        "renderer.dest": str(out_dir),
-        "renderer.include_header": str(header_file),
-    })
+    config.config.update(
+        {
+            "template.src": f"local>{tmpl_base}",
+            "template.name": "readme",
+            "renderer.dest": str(out_dir),
+            "renderer.include_header": str(header_file),
+        }
+    )
 
     parser = Parser()
     gen = Generator(parser)
@@ -296,12 +302,14 @@ def test_write_doc_force_overwrite(tmp_path: Any) -> None:
     config = SingleConfig()
     config.args["base_dir"] = str(role_dir)
     config.is_role()
-    config.config.update({
-        "template.src": f"local>{tmpl_base}",
-        "template.name": "readme",
-        "renderer.dest": str(out_dir),
-        "renderer.force_overwrite": True,
-    })
+    config.config.update(
+        {
+            "template.src": f"local>{tmpl_base}",
+            "template.name": "readme",
+            "renderer.dest": str(out_dir),
+            "renderer.force_overwrite": True,
+        }
+    )
 
     parser = Parser()
     gen = Generator(parser)
@@ -329,11 +337,13 @@ def test_write_doc_creates_output_directory(tmp_path: Any) -> None:
     config = SingleConfig()
     config.args["base_dir"] = str(role_dir)
     config.is_role()
-    config.config.update({
-        "template.src": f"local>{tmpl_base}",
-        "template.name": "readme",
-        "renderer.dest": str(out_file),
-    })
+    config.config.update(
+        {
+            "template.src": f"local>{tmpl_base}",
+            "template.name": "readme",
+            "renderer.dest": str(out_file),
+        }
+    )
 
     parser = Parser()
     gen = Generator(parser)
@@ -376,11 +386,13 @@ def test_write_doc_custom_template_override(tmp_path: Any) -> None:
     config = SingleConfig()
     config.args["base_dir"] = str(role_dir)
     config.is_role()
-    config.config.update({
-        "template.src": f"local>{tmpl_base}",
-        "template.name": "readme",
-        "renderer.dest": str(out_dir),
-    })
+    config.config.update(
+        {
+            "template.src": f"local>{tmpl_base}",
+            "template.name": "readme",
+            "renderer.dest": str(out_dir),
+        }
+    )
 
     parser = Parser()
     gen = Generator(parser)
@@ -418,11 +430,13 @@ def test_write_doc_jinja_include_from_ansibledoctor_dir(tmp_path: Any) -> None:
     config = SingleConfig()
     config.args["base_dir"] = str(role_dir)
     config.is_role()
-    config.config.update({
-        "template.src": f"local>{tmpl_base}",
-        "template.name": "readme",
-        "renderer.dest": str(out_dir),
-    })
+    config.config.update(
+        {
+            "template.src": f"local>{tmpl_base}",
+            "template.name": "readme",
+            "renderer.dest": str(out_dir),
+        }
+    )
 
     parser = Parser()
     gen = Generator(parser)

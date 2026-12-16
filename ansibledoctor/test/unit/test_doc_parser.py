@@ -136,11 +136,7 @@ def test_parser_loads_dependencies(tmp_path: Any) -> None:
         tmp_path,
         {
             "meta/main.yaml": (
-                "galaxy_info:\n"
-                "  author: test\n"
-                "dependencies:\n"
-                "  - role: dep1\n"
-                "  - role: dep2\n"
+                "galaxy_info:\n  author: test\ndependencies:\n  - role: dep1\n  - role: dep2\n"
             ),
             "tasks/main.yaml": "- name: dummy\n  debug:\n    msg: hello\n",
         },
@@ -189,12 +185,7 @@ def test_parser_parses_string_tags(tmp_path: Any) -> None:
     _setup_role(
         tmp_path,
         {
-            "tasks/main.yaml": (
-                "- name: task1\n"
-                "  debug:\n"
-                "    msg: hello\n"
-                "  tags: single-tag\n"
-            ),
+            "tasks/main.yaml": ("- name: task1\n  debug:\n    msg: hello\n  tags: single-tag\n"),
         },
     )
 
@@ -292,9 +283,7 @@ def test_parser_unresolvable_reference_keeps_original(tmp_path: Any) -> None:
     _setup_role(
         tmp_path,
         {
-            "defaults/main.yaml": (
-                'unresolved_ref: "{{ nonexistent_var }}"\n'
-            ),
+            "defaults/main.yaml": ('unresolved_ref: "{{ nonexistent_var }}"\n'),
             "tasks/main.yaml": "- name: dummy\n  debug:\n    msg: hello\n",
         },
     )

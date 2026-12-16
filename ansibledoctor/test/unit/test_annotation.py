@@ -173,12 +173,7 @@ def test_annotation_json_value(tmp_path: Any) -> None:
 def test_annotation_json_multiline_value(tmp_path: Any) -> None:
     defaults_dir = tmp_path / "defaults"
     defaults_dir.mkdir()
-    content = (
-        "# @var json_multi: value: $>\n"
-        "# [1, 2,\n"
-        "#  3]\n"
-        "json_multi: some_value\n"
-    )
+    content = "# @var json_multi: value: $>\n# [1, 2,\n#  3]\njson_multi: some_value\n"
     (defaults_dir / "main.yaml").write_text(content)
     os.chdir(tmp_path)
     SingleConfig()
@@ -233,9 +228,7 @@ def test_annotation_var_deprecated_subtype(tmp_path: Any) -> None:
 def test_annotation_var_type_subtype(tmp_path: Any) -> None:
     defaults_dir = tmp_path / "defaults"
     defaults_dir.mkdir()
-    (defaults_dir / "main.yaml").write_text(
-        "# @var typed_var:type: string\ntyped_var: value\n"
-    )
+    (defaults_dir / "main.yaml").write_text("# @var typed_var:type: string\ntyped_var: value\n")
     os.chdir(tmp_path)
     SingleConfig()
     registry = Registry()

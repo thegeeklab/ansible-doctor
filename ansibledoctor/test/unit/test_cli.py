@@ -89,9 +89,7 @@ def test_parse_args_output(tmp_path: Any) -> None:
     ],
     ids=["verbose-x2", "verbose", "quiet", "mixed"],
 )
-def test_parse_args_log_level(
-    tmp_path: Any, flags: list[str], expected: list[int]
-) -> None:
+def test_parse_args_log_level(tmp_path: Any, flags: list[str], expected: list[int]) -> None:
     os.chdir(tmp_path)
     sys.argv = ["ansible-doctor", *flags, str(tmp_path)]
     doctor = AnsibleDoctor.__new__(AnsibleDoctor)
@@ -101,9 +99,7 @@ def test_parse_args_log_level(
     assert args.get("logging.level") == expected
 
 
-def test_init_config_error(
-    mocker: MockerFixture, capsys: CaptureFixture[str]
-) -> None:
+def test_init_config_error(mocker: MockerFixture, capsys: CaptureFixture[str]) -> None:
     mocker.patch(
         "ansibledoctor.config.SingleConfig.__init__",
         side_effect=ansibledoctor.exception.DoctorError("Dummy Error"),
@@ -117,9 +113,7 @@ def test_init_config_error(
     assert e.value.code == 1
 
 
-def test_init_file_not_found(
-    mocker: MockerFixture, capsys: CaptureFixture[str]
-) -> None:
+def test_init_file_not_found(mocker: MockerFixture, capsys: CaptureFixture[str]) -> None:
     mocker.patch(
         "ansibledoctor.config.SingleConfig.__init__",
         side_effect=FileNotFoundError("missing"),
@@ -133,9 +127,7 @@ def test_init_file_not_found(
     assert e.value.code == 1
 
 
-def test_init_keyboard_interrupt(
-    mocker: MockerFixture, capsys: CaptureFixture[str]
-) -> None:
+def test_init_keyboard_interrupt(mocker: MockerFixture, capsys: CaptureFixture[str]) -> None:
     mocker.patch(
         "ansibledoctor.config.SingleConfig.__init__",
         side_effect=KeyboardInterrupt,
@@ -178,9 +170,7 @@ def test_execute_non_recursive_single_role(
     assert "Ansible role detected" in out
 
 
-def test_execute_role_not_detected_exits(
-    tmp_path: Any, mocker: MockerFixture
-) -> None:
+def test_execute_role_not_detected_exits(tmp_path: Any, mocker: MockerFixture) -> None:
     sys.argv = ["ansible-doctor", str(tmp_path)]
     mocker.patch.object(Generator, "render")
 
@@ -190,9 +180,7 @@ def test_execute_role_not_detected_exits(
     assert e.value.code == 1
 
 
-def test_execute_recursive_over_subdirs(
-    tmp_path: Any, mocker: MockerFixture
-) -> None:
+def test_execute_recursive_over_subdirs(tmp_path: Any, mocker: MockerFixture) -> None:
     role1 = tmp_path / "role1"
     role1.mkdir()
     (role1 / "tasks").mkdir()
