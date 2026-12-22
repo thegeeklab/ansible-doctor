@@ -37,7 +37,7 @@ colorama = "0.4.6"
 pathspec = "1.1.1"
 python = ">=3.13,<3.16"
 "ruamel.yaml" = "0.19.1"
-dynaconf = { git = "https://github.com/dynaconf/dynaconf.git", rev = "455ee38" }
+dynaconf = { git = "https://github.com/dynaconf/dynaconf.git", rev = "4cf62f091d72e18eab5565943edef40352fa8214" }
 gitpython = "3.2.1"
 ansible-core = { version = "2.22.1", optional = true }
 structlog = "26.1.0"

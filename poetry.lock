@@ -478,8 +478,8 @@ yaml = ["ruamel.yaml"]
 [package.source]
 type = "git"
 url = "https://github.com/dynaconf/dynaconf.git"
-reference = "455ee38"
-resolved_reference = "455ee38569d76cd3707c73209b660cf60bd97b29"
+reference = "4cf62f091d72e18eab5565943edef40352fa8214"
+resolved_reference = "4cf62f091d72e18eab5565943edef40352fa8214"
 
 [[package]]
 name = "gitdb"
@@ -1363,4 +1363,4 @@ ansible-core = ["ansible-core"]
 [metadata]
 lock-version = "2.1"
 python-versions = ">=3.13,<3.16"
-content-hash = "c7e7b60917124b5e25fe119841d48664dae65b23aa7956c4929a4cd846c6bac6"
+content-hash = "63218d118aab22b9a1613d3853c4a5165f3a8813a74a982b0818951287675fa1"
