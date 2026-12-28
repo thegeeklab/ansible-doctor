@@ -61,7 +61,7 @@ steps:
       - hugo --panicOnWarning -s docs/
 
   - name: link-validation
-    image: docker.io/lycheeverse/lychee:0.24
+    image: docker.io/lycheeverse/lychee:0.25
     depends_on: [build]
     commands:
       - lychee -c .lychee.toml README.md
